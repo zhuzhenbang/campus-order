@@ -1,0 +1,24 @@
+sky:
+  datasource:
+    host: localhost
+    port: 3306
+    database: campus_order
+    username: 你的数据库账号
+    password: 你的数据库密码
+  alioss:
+    endpoint: 你的OSS地址
+    access-key-id: 你的AccessKeyId
+    access-key-secret: 你的AccessKeySecret
+    bucket-name: 你的桶名
+  wechat:
+    appid: 你的小程序appid
+    secret: 你的小程序secret
+  redis:
+    host: localhost
+    port: 6376
+    password: 你的Redis密码（没有就留空）
+    database: 你的几号数据库
+  shop:
+    address: 你的商铺地址
+  baidu:
+    ak: 你的百度账号ak
