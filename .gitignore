@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+*.log
+.DS_Store
+application-dev.yml
+application-local.yml
+!application-dev.yml.example
