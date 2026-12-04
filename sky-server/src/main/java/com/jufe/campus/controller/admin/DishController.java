@@ -1,5 +1,6 @@
 package com.jufe.campus.controller.admin;
 
+import com.jufe.campus.constant.RedisConstant;
 import com.jufe.campus.dto.DishDTO;
 import com.jufe.campus.dto.DishPageQueryDTO;
 import com.jufe.campus.entity.Dish;
@@ -43,8 +44,8 @@ public class DishController {
         dishService.saveWithFlavor(dishDTO);
 
         //清理缓存数据
-        String key = "dish_" + dishDTO.getCategoryId();
-        cleanCache(key);
+        cleanCache(RedisConstant.DISH_KEY + dishDTO.getCategoryId());
+
 
         return Result.success();
     }
@@ -74,7 +75,7 @@ public class DishController {
         dishService.deleteBatch(ids);
 
         //将所有的菜品缓存数据清理掉, 所有以dish_开头的key
-        cleanCache("dish_*");
+        cleanCache(RedisConstant.DISH_KEY + "*");
 
         return Result.success();
     }
@@ -104,7 +105,7 @@ public class DishController {
         dishService.updateWithFlavor(dishDTO);
 
         //将所有的菜品缓存数据清理掉, 所有以dish_开头的key
-        cleanCache("dish_*");
+        cleanCache(RedisConstant.DISH_KEY + "*");
 
         return Result.success();
     }
@@ -121,7 +122,7 @@ public class DishController {
         dishService.startOrStop(status, id);
 
         //将所有的菜品缓存数据清理掉, 所有以dish_开头的key
-        cleanCache("dish_*");
+        cleanCache(RedisConstant.DISH_KEY + "*");
 
         return Result.success();
     }
